@@ -1,0 +1,14 @@
+{
+  "name": "Malina Cloud AI",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Malina Cloud AI",
+      "visibility": "public",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postAttachCommand": "echo \"🚀 Building fast CPU AI stack (~60-90 secs)...\" && docker compose up -d --build && echo \"✅ CONTAINERS UP! Model warms up in ~20s -> Open Port 8000!\""
+}
