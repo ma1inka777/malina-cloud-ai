@@ -1,0 +1,13 @@
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    volumes: [model_cache:/root/.cache]
+    command: ["-hf", "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF:Q4_K_M", "--host", "0.0.0.0", "--port", "8080", "-c", "2048"]
+  fastapi:
+    build: .
+    restart: unless-stopped
+    depends_on: [llm]
+    ports: ["8000:8000"]
+volumes:
+  model_cache:
